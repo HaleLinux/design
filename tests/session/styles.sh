@@ -25,6 +25,7 @@ no_links() { [[ ! -e $folder/hale-computer.desktop && ! -e $folder/hale-trash.de
 nothing_left() { [[ ! -e ~/.config/halerc && -z $(kreadconfig6 --file kwinrc --group HaleFrame --key Shape) && ! -e ~/.config/hale/look.json && $(decoration library) == "$library" ]]; }
 
 sleep 3
+until_ 20 grep -q systemtray <(widgets_now) # Plasma answers late while it starts
 widgets=$(widgets_now) library=$(decoration library)
 echo "note at first: $(panels_now), decoration ${library:-none}"
 wide=244; ((W < 1400 * ${SCALE%.*})) && wide=76
