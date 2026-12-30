@@ -25,6 +25,7 @@ install:
 	install -D -m 755 -t $(usr)/bin build/hale-design
 	install -D -m 644 -t $(usr)/share/hale/designs designs/*.json
 	install -D -m 644 -t $(usr)/share/hale/styles styles/*.json
+	install -D -m 644 -t $(DESTDIR)/etc/skel/.config/hale skel/design.json
 	install -D -m 644 -t $(usr)/lib/systemd/user systemd/hale-design.service
 	install -d $(usr)/share/kwin/scripts
 	cp -r --no-preserve=ownership kwin/hale-gaps $(usr)/share/kwin/scripts/
