@@ -1,0 +1,69 @@
+{
+  "title": {
+    "tr": "Ada",
+    "en": "Ada"
+  },
+  "about": {
+    "tr": "Üstte ince çubuk ve büyüyen ada, altta uygulamalar, her yerde cam",
+    "en": "A thin bar with an island that grows, your apps below, glass everywhere"
+  },
+  "design": {
+    "version": 1,
+    "style": "ada",
+    "colors": {
+      "night": {
+        "ground": "#0B1F26",
+        "sheet": "#0F2A33",
+        "text": "#F2F8F9",
+        "accent": "#FFB68A",
+        "ring": "#FFC48C",
+        "action": "#FFB68A",
+        "red": "#FF9A92",
+        "green": "#8FE0B0",
+        "orange": "#FFD08A",
+        "sky": [
+          "#04161D",
+          "#0B3440",
+          "#0E5563"
+        ]
+      },
+      "day": {
+        "ground": "#EEF5F6",
+        "sheet": "#FFFFFF",
+        "text": "#10272E",
+        "accent": "#B63F22",
+        "ring": "#B63F22",
+        "action": "#B63F22",
+        "red": "#B3261E",
+        "green": "#1F6B48",
+        "orange": "#8A4B0E",
+        "sky": [
+          "#CFEAF0",
+          "#E6F1F0",
+          "#FBF3E9"
+        ]
+      }
+    },
+    "fonts": {
+      "text": "Inter",
+      "heading": "Inter"
+    },
+    "wallpaper": {
+      "kind": "picture",
+      "name": "HaleAda",
+      "halo": false
+    },
+    "strip": {
+      "position": "top",
+      "height": 40,
+      "opacity": 0.5,
+      "date": true
+    },
+    "windows": {
+      "radius": 24,
+      "buttons": "left",
+      "blur": true
+    },
+    "icons": "Hale-ada"
+  }
+}

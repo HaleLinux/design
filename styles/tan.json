@@ -1,0 +1,66 @@
+{
+  "title": {
+    "tr": "Tan",
+    "en": "Tan"
+  },
+  "about": {
+    "tr": "Hale’nin kendi masaüstü: solda işlerin, gökyüzünde günün halkası",
+    "en": "Hale’s own desktop: your work on the left, your day as a ring in the sky"
+  },
+  "design": {
+    "version": 1,
+    "style": "tan",
+    "colors": {
+      "night": {
+        "ground": "#1C1122",
+        "sheet": "#251830",
+        "text": "#FBEFEA",
+        "accent": "#FFA98C",
+        "ring": "#FFB69A",
+        "action": "#FFA98C",
+        "red": "#FF8E9B",
+        "green": "#A9D8A0",
+        "orange": "#FFC98A",
+        "sky": [
+          "#160C1C",
+          "#3B1830",
+          "#A8485A"
+        ]
+      },
+      "day": {
+        "ground": "#FFF6EE",
+        "sheet": "#FFFFFF",
+        "text": "#34101F",
+        "accent": "#A92D4C",
+        "ring": "#A92D4C",
+        "action": "#A92D4C",
+        "red": "#B3261E",
+        "green": "#2F6B3F",
+        "orange": "#8F4E0B",
+        "sky": [
+          "#FFE9D2",
+          "#FFC6A0",
+          "#F58E78"
+        ]
+      }
+    },
+    "fonts": {
+      "text": "Schibsted Grotesk",
+      "heading": "Schibsted Grotesk"
+    },
+    "wallpaper": {
+      "kind": "picture",
+      "name": "HaleTan",
+      "halo": true
+    },
+    "strip": {
+      "position": "left",
+      "opacity": 1.0
+    },
+    "windows": {
+      "radius": 22,
+      "buttons": "right"
+    },
+    "icons": "Hale-tan"
+  }
+}

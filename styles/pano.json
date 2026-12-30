@@ -1,0 +1,68 @@
+{
+  "title": {
+    "tr": "Pano",
+    "en": "Pano"
+  },
+  "about": {
+    "tr": "Altta görev çubuğu ve Başlat menüsü, masaüstünde simgeler",
+    "en": "A taskbar with a start menu below, icons on the desktop"
+  },
+  "design": {
+    "version": 1,
+    "style": "pano",
+    "colors": {
+      "night": {
+        "ground": "#151E2A",
+        "sheet": "#1D2836",
+        "text": "#F1F5FA",
+        "accent": "#8CC4FF",
+        "ring": "#8CC4FF",
+        "action": "#8CC4FF",
+        "red": "#FF9E98",
+        "green": "#8FD9A6",
+        "orange": "#FFC77D",
+        "sky": [
+          "#0B1E3F",
+          "#2D5E8E",
+          "#9CC3D6"
+        ]
+      },
+      "day": {
+        "ground": "#F3F7FA",
+        "sheet": "#FFFFFF",
+        "text": "#14202C",
+        "accent": "#0A5BB8",
+        "ring": "#0A5BB8",
+        "action": "#0A5BB8",
+        "red": "#B3261E",
+        "green": "#1F6B3A",
+        "orange": "#8A4B00",
+        "sky": [
+          "#5FB0E8",
+          "#A9DAF2",
+          "#F6F3DF"
+        ]
+      }
+    },
+    "fonts": {
+      "text": "Figtree",
+      "heading": "Figtree"
+    },
+    "wallpaper": {
+      "kind": "picture",
+      "name": "HalePano",
+      "halo": false
+    },
+    "strip": {
+      "position": "bottom",
+      "height": 52,
+      "opacity": 1.0,
+      "date": true
+    },
+    "windows": {
+      "radius": 11,
+      "buttons": "right"
+    },
+    "icons": "Hale-pano"
+  }
+}
