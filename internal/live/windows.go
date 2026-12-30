@@ -13,10 +13,15 @@ import (
 const makeRoom = `for (const w of workspace.windowList()) {
     if (!w.normalWindow || w.fullScreen || w.tile || !w.moveable || !w.output) continue;
     const s = w.output.geometry, a = workspace.clientArea(KWin.MaximizeArea, w), g = w.frameGeometry;
-    const top = g.y >= s.y && g.y < a.y, bottom = g.y + g.height <= s.y + s.height && g.y + g.height > a.y + a.height;
-    if (!top && !bottom) continue;
-    const height = w.resizeable ? Math.min(g.height, a.height) : g.height;
-    w.frameGeometry = {x: g.x, y: Math.max(a.y, top ? a.y : a.y + a.height - height), width: g.width, height: height};
+    // One direction: where the window begins and how long it is, of the screen, of what is free, and of itself.
+    const fit = (s0, s1, a0, a1, g0, g1) => {
+        const before = g0 >= s0 && g0 < a0, behind = g0 + g1 <= s0 + s1 && g0 + g1 > a0 + a1;
+        if (!before && !behind) return [g0, g1];
+        const long = w.resizeable ? Math.min(g1, a1) : g1;
+        return [Math.max(a0, before ? a0 : a0 + a1 - long), long];
+    };
+    const [x, width] = fit(s.x, s.width, a.x, a.width, g.x, g.width), [y, height] = fit(s.y, s.height, a.y, a.height, g.y, g.height);
+    if (x !== g.x || y !== g.y || width !== g.width || height !== g.height) w.frameGeometry = {x: x, y: y, width: width, height: height};
 }`
 
 // room moves windows out from under the strip. The strip needs a moment for its new place, on slow computers a longer one.

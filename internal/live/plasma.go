@@ -72,25 +72,33 @@ func (p *Plasma) script(body string, value any) (string, error) {
 	return strings.TrimSpace(out), err
 }
 
-// strip finds the strip of Hale, or the first panel of somebody who has built their own.
+// strip finds the strip of Hale, or the first panel of somebody who has built their own. The dock is never the strip. An
+// upright strip has one of two widths; "side" is the one that fits the screen, and "side?" the other one.
 const strip = `
-const all = panels();
+const isDock = p => p.type === "org.halelinux.dock";
+const all = panels().filter(p => !isDock(p)), docks = panels().filter(isDock);
 const strip = all.find(p => p.type === "org.halelinux.strip") || all.find(p => p.widgets().some(w => w.type.startsWith("org.halelinux."))) || all[0];
+const side = () => screenGeometry(strip.screen).width < 1400 ? 76 : 244;
+const thick = high => !["left", "right"].includes(String(strip.location)) || ![76, 244].includes(high) ? String(high) : high === side() ? "side" : "side?";
 `
 
 const readStrip = strip + `
-if (strip) print(JSON.stringify({location: String(strip.location), height: String(Math.round(strip.height)), length: strip.lengthMode === "fit" ? "fit" : "fill", floating: String(!!strip.floating)}));
+if (strip) print(JSON.stringify({location: String(strip.location), height: thick(Math.round(strip.height)), length: strip.lengthMode === "fit" ? "fit" : "fill", floating: String(!!strip.floating), dock: String(docks.length > 0)}));
 `
 
-// The edge comes first: it can change the other values.
+// The edge comes first: it can change the other values. A dock goes before the strip takes its place, and comes after the
+// strip has left it.
 const writeStrip = strip + `
+if (value.dock === "false") docks.forEach(dock => dock.remove());
 if (strip) {
     if ("location" in value) strip.location = value.location;
-    if ("height" in value) strip.height = Number(value.height);
+    if ("height" in value) strip.height = value.height.startsWith("side") ? side() : Number(value.height);
     if ("length" in value) { strip.lengthMode = value.length; strip.alignment = "center"; }
     if ("floating" in value) strip.floating = value.floating === "true";
-    print("done");
 }
+if (value.dock === "true" && !docks.length) loadTemplate("org.halelinux.dock.layout");
+if (value.dock === "true" && !panels().some(isDock)) print("there is no dock to put there");
+else if (strip) print("done");
 `
 
 const readPaper = `
@@ -169,7 +177,7 @@ func (p *Plasma) Write(values map[plan.Slot]string) error {
 	}
 	if len(panel) > 0 {
 		errs = append(errs, p.done(writeStrip, panel))
-		if panel["location"] != "" || panel["height"] != "" {
+		if panel["location"] != "" || panel["height"] != "" || panel["dock"] != "" {
 			// The strip is right in any case, so this is no reason to try all of it again.
 			if err := p.room(); err != nil {
 				fmt.Fprintln(os.Stderr, "hale-design: windows under the strip:", err)
