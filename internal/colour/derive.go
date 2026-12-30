@@ -161,6 +161,10 @@ func (m mood) make(accent *tokens.Color) (tokens.Mood, *Frame) {
 			*s.c = legible(*s.c, papers, out.Text, Least)
 		}
 	}
+	if g := m.given("action"); g != nil {
+		out.Action = fix("main button", "ana düğme", *g, Mark, true)
+		out.OnAction = on(out.Action, out.Sky)
+	}
 	return out, m.frame(out)
 }
 

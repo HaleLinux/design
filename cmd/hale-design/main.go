@@ -21,6 +21,7 @@ import (
 const usage = `usage: hale-design COMMAND
 
   schema                      every field of a design, with its limits
+  style NAME                  the finished look of a style that nobody has changed
   show                        what was chosen, and what came out of it
   apply [--dry-run] < JSON    lay a part over the design
   reset [--dry-run] [FIELD…]  back to the default, whole or in part
@@ -62,6 +63,9 @@ func main() {
 func run(args []string) (any, error) {
 	if len(args) == 0 {
 		return nil, errUsage
+	}
+	if len(args) == 2 && args[0] == "style" { // it is about nobody, so builds may ask as well
+		return plan.Untouched(plan.Find("/", os.Getenv), args[1])
 	}
 	if os.Geteuid() == 0 {
 		return nil, errors.New("a design belongs to a person; do not run this as the administrator")

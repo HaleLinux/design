@@ -3,6 +3,7 @@ package colour
 import (
 	"fmt"
 
+	"github.com/HaleLinux/design/internal/schema"
 	"github.com/HaleLinux/theme/tools/tokens"
 )
 
@@ -42,13 +43,20 @@ func (m mood) sky(out *tokens.Mood) map[string]tokens.Color {
 	middle := stops[1]
 	_, grounded := m.d["strip.opacity"]
 	end := 2
-	if m.d.Text("strip.position", "bottom") == "top" {
+	switch m.d.Text("strip.position", "bottom") {
+	case "top":
 		end = 0
+	case "left", "right": // beside all of the sky
+		end = 1
 	}
 	own := stops
 	if grounded {
 		// The ground has one colour and lies over the sky, which stays as it was asked for.
-		stops = []tokens.Color{stops[end], stops[end], stops[end]}
+		ground := stops[end]
+		if m.d.Text("style", schema.Line) != schema.Line { // there the strip is made of the same as everything else
+			ground = out.Base
+		}
+		stops = []tokens.Color{ground, ground, ground}
 		middle, asked = stops[1], false
 	}
 	wish := stops[end]

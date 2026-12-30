@@ -19,7 +19,7 @@ import (
 
 // Kinds of values in the running desktop.
 const (
-	Panel     = "@panel"     // edge, height, length and floating of the strip
+	Panel     = "@panel"     // edge, height, length and floating of the strip, and whether there is a dock
 	Wallpaper = "@wallpaper" // one value, a Paper as JSON
 	Key       = "@key"       // the key of an action
 )
@@ -27,6 +27,7 @@ const (
 // Defaults of the running desktop: what Hale delivers.
 var defaults = map[Slot]string{
 	{Panel, "", "location"}: "bottom", {Panel, "", "height"}: "56", {Panel, "", "length"}: "fill", {Panel, "", "floating"}: "false",
+	{Panel, "", "dock"}: "false",
 	{Wallpaper, "", ""}: Paper{Plugin: SkyPlugin}.String(),
 }
 
@@ -59,10 +60,17 @@ func (p Paper) String() string {
 
 func (m *maker) desk() error {
 	d := m.d
-	m.set(m.has("strip.position"), Panel, "", "location", d.Text("strip.position", "bottom"))
-	m.set(m.has("strip.height"), Panel, "", "height", tokens.Number(d.Number("strip.height", 56)))
-	m.set(m.has("strip.width"), Panel, "", "length", map[string]string{"full": "fill", "compact": "fit"}[d.Text("strip.width", "full")])
-	m.set(m.has("strip.floating"), Panel, "", "floating", yes(d.Yes("strip.floating", false)))
+	thick := tokens.Number(d.Number("strip.height", 56))
+	if m.style == "tan" {
+		thick = Side
+	}
+	m.set(m.styled("strip.position"), Panel, "", "location", m.edge())
+	m.set(m.styled("strip.height"), Panel, "", "height", thick)
+	m.set(m.styled("strip.width"), Panel, "", "length", map[string]string{"full": "fill", "compact": "fit"}[d.Text("strip.width", "full")])
+	m.set(m.styled("strip.floating"), Panel, "", "floating", yes(d.Yes("strip.floating", false)))
+	if m.style == "ada" {
+		m.set(m.styled(), Panel, "", "dock", "true")
+	}
 	from := m.has("wallpaper")
 	if len(from) == 0 {
 		return nil
@@ -70,6 +78,9 @@ func (m *maker) desk() error {
 	m.set(from, Wallpaper, "", "", m.paper().String())
 	return nil
 }
+
+// edge is where the strip stands.
+func (m *maker) edge() string { return m.d.Text("strip.position", schema.Edges[m.style][0]) }
 
 // Sky reads whether the wallpaper of Hale can show a picture or a colour itself, with the halo over it.
 func (w World) skyKnowsKinds() bool {
@@ -181,6 +192,8 @@ type Look struct {
 	Strip   map[string]any               `json:"strip"`
 	Paper   map[string]any               `json:"wallpaper"`
 	Keys    map[string]string            `json:"keys"`
+	Style   string                       `json:"style"`
+	Windows map[string]any               `json:"windows"`
 }
 
 func (m *maker) look() error {
@@ -201,12 +214,18 @@ func (m *maker) look() error {
 		Radius: t.Radius,
 		Motion: map[string]float64{"quick": t.Motion.Quick, "normal": t.Motion.Normal, "slow": t.Motion.Slow},
 		Strip: map[string]any{
-			"position": d.Text("strip.position", "bottom"), "width": d.Text("strip.width", "full"), "floating": d.Yes("strip.floating", false),
+			"position": m.edge(), "width": d.Text("strip.width", "full"), "floating": d.Yes("strip.floating", false),
 			"height": d.Number("strip.height", 56), "opacity": d.Number("strip.opacity", thin), "ground": ground,
 			"clock": d.Text("strip.clock", ""), "date": d.Yes("strip.date", false), "marks": d.Text("strip.marks", "color"),
 		},
 		Paper: map[string]any{"kind": d.Text("wallpaper.kind", "sky"), "halo": d.Yes("wallpaper.halo", true)},
 		Keys:  maps.Clone(schema.Keys),
+		Style: m.style,
+		// The frame has the name of the style that it was drawn for.
+		Windows: map[string]any{"radius": t.Radius, "buttons": d.Text("windows.buttons", "right"), "frame": m.style},
+	}
+	if m.style == "tan" { // it stands upright, and has its width from the screen
+		delete(l.Strip, "height")
 	}
 	if c := d.Text("wallpaper.color", ""); c != "" {
 		l.Paper["color"] = c

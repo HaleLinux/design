@@ -96,6 +96,9 @@ type Target struct {
 	Files map[string][]byte // whole files that belong to hale-design
 	From  map[string][]string
 	Slots map[Slot]Value
+	// Loose files lie among those of the person: one that they took away does not come back by itself, and one that they
+	// put there or changed is never written over.
+	Loose map[string]bool
 	Look  *Look // for the desktop
 	Notes []colour.Note
 }
@@ -118,16 +121,17 @@ func (t Target) Digest() string {
 
 type maker struct {
 	World
-	d      schema.Flat
+	d      schema.Flat // the choices, laid over the style
+	style  string
 	tokens *tokens.Tokens
 	raw    map[string]any // tokens.json with the changes of the design
 	moods  colour.Moods
 	t      *Target
 }
 
-// Make works out the target. Problems are those of the design itself.
+// Make works out the target of the choices of a person. Problems are those of the design itself.
 func Make(w World, d schema.Flat) (Target, []schema.Problem, error) {
-	t := Target{Files: map[string][]byte{}, From: map[string][]string{}, Slots: map[Slot]Value{}}
+	t := Target{Files: map[string][]byte{}, From: map[string][]string{}, Slots: map[Slot]Value{}, Loose: map[string]bool{}}
 	if len(d) == 0 {
 		return t, nil, nil
 	}
@@ -135,16 +139,16 @@ func Make(w World, d schema.Flat) (Target, []schema.Problem, error) {
 	if err != nil {
 		return t, nil, err
 	}
-	m := maker{World: w, d: d, tokens: k, t: &t}
+	m := maker{World: w, d: w.Effective(d), style: w.StyleOf(d), tokens: k, t: &t}
 	var bad []schema.Problem
-	if m.moods, bad = colour.Make(d, k); len(bad) > 0 {
+	if m.moods, bad = colour.Make(m.d, k); len(bad) > 0 {
 		return t, bad, nil
 	}
 	t.Notes = m.moods.Notes
 	if err := m.tokensOf(); err != nil {
 		return t, nil, err
 	}
-	for _, step := range []func() error{m.colours, m.fonts, m.windows, m.terminal, m.desk, m.keys, m.look} {
+	for _, step := range []func() error{m.colours, m.fonts, m.windows, m.frame, m.terminal, m.desk, m.links, m.keys, m.look} {
 		if err := step(); err != nil {
 			return t, nil, err
 		}
@@ -222,7 +226,9 @@ func (m *maker) windows() error {
 	m.set(side, "kwinrc", deco, "ButtonsOnRight", right)
 
 	m.set(m.has("windows.titlebar"), "breezerc", "Windeco", "HideTitleBar", yes(!d.Yes("windows.titlebar", true)))
-	m.set(m.has("windows.radius"), "breezerc", "Windeco", "RoundedCorners", yes(d.Number("windows.radius", 5) >= 1))
+	if m.style == schema.Line { // the others have a frame of their own
+		m.set(m.has("windows.radius"), "breezerc", "Windeco", "RoundedCorners", yes(d.Number("windows.radius", 5) >= 1))
+	}
 	m.set(m.has("windows.border"), "breezerc", "Windeco", "OutlineEnabled", yes(d.Number("windows.border", 1) >= 1))
 
 	m.set(m.has("windows.blur"), "kwinrc", plugins, "blurEnabled", yes(d.Yes("windows.blur", false)))

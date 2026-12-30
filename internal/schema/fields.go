@@ -50,7 +50,8 @@ var inks = map[string]string{
 	"accent": "links, the chosen thing, buttons, folders",
 	"ring":   "the ring and the line of Hale",
 	"red":    "errors", "green": "success", "orange": "warnings",
-	"frame": "the line around the window in use, see windows.border; the accent when border is 4 or more",
+	"action": "the filled main button of a page or a question; without it the text",
+	"frame":  "the line around the window in use, see windows.border; the accent when border is 4 or more",
 }
 
 // Keys are the actions with a key, and their defaults.
@@ -63,6 +64,7 @@ func Fields() map[string]Field {
 	f := map[string]Field{
 		"version": between(whole, 1, 1, 1, "always 1"),
 		"name":    {Kind: text, About: "what the person calls this design, at most 60 letters"},
+		"style":   one(Line, styleAbout, Styles...),
 		"look":    one("", "day, night, or auto: by the clock. Without it the choice of the person stays", "auto", "night", "day"),
 
 		"fonts.text":    {Kind: text, Default: "Inter", About: "family for everything; it must be installed"},
@@ -76,21 +78,21 @@ func Fields() map[string]Field {
 		"wallpaper.color": {Kind: colour, About: "one plain colour"},
 		"wallpaper.halo":  {Kind: yes, Default: true, About: "whether the ring in the sky shows what the assistant is doing"},
 
-		"strip.position": one("bottom", "edge of the screen", "bottom", "top"),
-		"strip.width":    one("full", "compact: only as wide as what stands on it, in the middle", "full", "compact"),
-		"strip.floating": {Kind: yes, Default: false, About: "keeps a distance from the edge"},
-		"strip.height":   between(whole, MinStrip, MaxStrip, 56, "pixels"),
+		"strip.position": one("bottom", "edge of the screen. line and pano: bottom or top; tan: left or right; ada: always top", "bottom", "top", "left", "right"),
+		"strip.width":    one("full", "compact: only as wide as what stands on it, in the middle. Only in the style line", "full", "compact"),
+		"strip.floating": {Kind: yes, Default: false, About: "keeps a distance from the edge. Only in the style line"},
+		"strip.height":   between(whole, MinStrip, MaxStrip, 56, "pixels. Not in the style tan, where the strip stands upright and has its width from the screen"),
 		"strip.opacity":  between(number, MinOpaque, 1, nil, "of the ground behind the words; the words stay whole. Without it Hale draws a ground only over a window or a foreign picture"),
 		"strip.clock":    one("", "without it as the language of the person has it", "24h", "12h"),
 		"strip.date":     {Kind: yes, Default: false, About: "the day beside the time"},
 		"strip.apps":     {Kind: list, About: "desktop files of the applications on the strip, in order, at most 12"},
 		"strip.marks":    one("color", "color: applications with their own icons; line: as thin marks in one colour. The icons called Hale-line go with it", "color", "line"),
 
-		"windows.radius":   between(whole, 0, 20, 5, "corners. Sheets of Hale take every value; the windows themselves stay a little round (about 5 pixels): KDE makes them square only with 0, windows.titlebar false and windows.border 0 together"),
-		"windows.border":   between(whole, 0, 12, 1, "line around windows in pixels. Possible are 0, 1, 4, 6, 8, 10 and 12, others are rounded"),
+		"windows.radius":   between(whole, 0, 28, 5, "corners. In tan, ada and pano windows and sheets take every value. In line only the sheets of Hale do; the windows themselves stay a little round there (about 5 pixels): KDE makes them square only with 0, windows.titlebar false and windows.border 0 together"),
+		"windows.border":   between(whole, 0, 12, 1, "line around windows in pixels. Possible are 0, 1, 4, 6, 8, 10 and 12, others are rounded. Only in the style line; the others have a hairline"),
 		"windows.gaps":     between(whole, 0, 48, 0, "distance between windows that are put side by side, and to the edge of the screen"),
 		"windows.buttons":  one("right", "side of the buttons that close, maximise and minimise", "right", "left"),
-		"windows.titlebar": {Kind: yes, Default: true, About: "false hides the line with the title; windows are then closed with the key and moved with Meta and the mouse. Programs that draw their own title keep it"},
+		"windows.titlebar": {Kind: yes, Default: true, About: "false hides the line with the title; windows are then closed with the key and moved with Meta and the mouse. Programs that draw their own title keep it. Only in the style line"},
 		"windows.opacity":  between(number, 0.6, 1, 1, "of windows that are not in use; the window in use is always whole"),
 		"windows.blur":     {Kind: yes, Default: false, About: "what lies behind something translucent is blurred: the strip and the sheets of Hale. Behind the window for commands it stays sharp, so give that at least 0.85 when windows lie on top of each other"},
 

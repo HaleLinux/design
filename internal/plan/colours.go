@@ -102,7 +102,7 @@ func (m *maker) colours() error {
 	if len(ink0)+len(m.has("windows.radius")) > 0 {
 		m.file(filepath.Join(m.State, "look/gtk.css"), gtk.CSS(m.tokens), m.has("colors", "windows.radius"))
 	}
-	return m.packages(m.has("colors", "windows.border", "icons", "cursor.theme", "motion"))
+	return m.packages(m.styled("colors", "windows.border", "icons", "cursor.theme", "motion"))
 }
 
 // headless takes the colours for headers out of a colour scheme. KWin looks at the colour of the line around windows
@@ -182,6 +182,7 @@ func (m *maker) defaults(mood string, shipped []byte) []byte {
 		name, _ := Border(m.d.Number("windows.border", 1))
 		put("kwinrc][org.kde.kdecoration2", "BorderSize", name)
 	}
+	m.dress(put)
 	return f.Bytes()
 }
 
