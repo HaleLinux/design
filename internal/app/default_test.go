@@ -112,7 +112,7 @@ func TestTheDesktopHasTheSameDefaults(t *testing.T) {
 	strip := r.looks()["strip"].(map[string]any)
 	for name, pattern := range map[string]string{
 		"marks": `marks: one\(given\.marks, \["(\w*)"`, "clock": `clock: one\(given\.clock, \["(\w*)"`,
-		"height": `height: Math\.round\(number\(given\.height, 40, 96, (\d+)\)`, "opacity": `opacity: number\(given\.opacity, 0\.35, 1, (\d)\)`,
+		"height": `height: .*number\(given\.height, 40, 96, (?:\(\{ line: )?(\d+)`, "opacity": `opacity: number\(given\.opacity, 0\.35, 1, (\d)\)`,
 	} {
 		m := regexp.MustCompile(pattern).FindSubmatch(raw)
 		if m == nil {
@@ -124,6 +124,17 @@ func TestTheDesktopHasTheSameDefaults(t *testing.T) {
 	for name, want := range map[string]any{"position": "bottom", "width": "full", "floating": false, "ground": false, "date": false, "apps": nil} {
 		if strip[name] != want {
 			t.Errorf("%s is %v", name, strip[name])
+		}
+	}
+	for _, style := range []string{"ada", "pano"} {
+		m := regexp.MustCompile(`height: .*\W` + style + `: (\d+)`).FindSubmatch(raw)
+		if m == nil {
+			t.Errorf("Design.js is written differently now: height in %s", style)
+			continue
+		}
+		r.apply(`{"style": "` + style + `"}`)
+		if got := fmt.Sprint(r.looks()["strip"].(map[string]any)["height"]); got != string(m[1]) {
+			t.Errorf("height is %s here and %s in the desktop, in %s", got, m[1], style)
 		}
 	}
 }
