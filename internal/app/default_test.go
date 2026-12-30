@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Hale-Linux/design/internal/plan"
-	"github.com/Hale-Linux/design/internal/schema"
+	"github.com/HaleLinux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/schema"
 )
 
 // builtIn is what KDE does when Hale does not deliver a value of its own. Where the effect of a value is off, its

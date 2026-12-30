@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Hale-Linux/design/internal/schema"
+	"github.com/HaleLinux/design/internal/schema"
 )
 
 // Kept is how many changes can be taken back.

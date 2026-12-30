@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Hale-Linux/design/internal/app"
-	"github.com/Hale-Linux/design/internal/live"
-	"github.com/Hale-Linux/design/internal/plan"
-	"github.com/Hale-Linux/design/internal/schema"
+	"github.com/HaleLinux/design/internal/app"
+	"github.com/HaleLinux/design/internal/live"
+	"github.com/HaleLinux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/schema"
 )
 
 const usage = `usage: hale-design COMMAND

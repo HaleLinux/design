@@ -8,8 +8,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Hale-Linux/design/internal/kconf"
-	"github.com/Hale-Linux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/kconf"
+	"github.com/HaleLinux/design/internal/plan"
 )
 
 var unseen = Note{TR: "Renkler, simgeler ve pencere kenarları şu an değişemedi. Bir sonraki oturumda yeniden denenir.",

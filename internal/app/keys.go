@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Hale-Linux/design/internal/plan"
-	"github.com/Hale-Linux/design/internal/schema"
+	"github.com/HaleLinux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/schema"
 )
 
 // keysOfHale makes room for the keys of Hale. A new version of Plasma can give one of them to an action of its own, and

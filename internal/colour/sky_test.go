@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Hale-Linux/design/internal/schema"
-	"github.com/Hale-Linux/theme/tools/tokens"
+	"github.com/HaleLinux/design/internal/schema"
+	"github.com/HaleLinux/theme/tools/tokens"
 )
 
 // Whatever sky somebody asks for, the words of the strip can be read on its edge, or on the ground that the strip has.

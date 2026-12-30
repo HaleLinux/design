@@ -9,9 +9,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Hale-Linux/design/internal/kconf"
-	"github.com/Hale-Linux/design/internal/plan"
-	"github.com/Hale-Linux/design/internal/schema"
+	"github.com/HaleLinux/design/internal/kconf"
+	"github.com/HaleLinux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/schema"
 )
 
 // What a look of KDE brings along. When a look is read, KDE takes these out of the settings of the person.

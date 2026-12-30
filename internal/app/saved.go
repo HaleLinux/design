@@ -10,8 +10,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Hale-Linux/design/internal/plan"
-	"github.com/Hale-Linux/design/internal/schema"
+	"github.com/HaleLinux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/schema"
 )
 
 // Ready is a design in /usr/share/hale/designs: a design with words about it.

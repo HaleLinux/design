@@ -16,7 +16,7 @@ import (
 func TestCopiesInVendorAreUpToDate(t *testing.T) {
 	for _, name := range []string{"brand", "terminal", "theme"} {
 		t.Run(name, func(t *testing.T) {
-			copies, source := filepath.Join("../vendor/github.com/Hale-Linux", name), filepath.Join("../..", name)
+			copies, source := filepath.Join("../vendor/github.com/HaleLinux", name), filepath.Join("../..", name)
 			if _, err := os.Stat(filepath.Join(source, "go.mod")); err != nil {
 				t.Skipf("the repository %s is not next to this one, so its copy was not compared", name)
 			}

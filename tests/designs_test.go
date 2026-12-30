@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Hale-Linux/design/internal/app"
-	"github.com/Hale-Linux/design/internal/colour"
-	"github.com/Hale-Linux/design/internal/schema"
-	"github.com/Hale-Linux/theme/tools/tokens"
+	"github.com/HaleLinux/design/internal/app"
+	"github.com/HaleLinux/design/internal/colour"
+	"github.com/HaleLinux/design/internal/schema"
+	"github.com/HaleLinux/theme/tools/tokens"
 )
 
 // Every ready design is one that a person could have written, and nothing in it has to be corrected.

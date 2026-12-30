@@ -12,15 +12,15 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Hale-Linux/brand"
-	"github.com/Hale-Linux/design/internal/colour"
-	"github.com/Hale-Linux/design/internal/kconf"
-	"github.com/Hale-Linux/terminal/palette"
-	"github.com/Hale-Linux/theme/tools/gtk"
-	"github.com/Hale-Linux/theme/tools/ink"
-	"github.com/Hale-Linux/theme/tools/qml"
-	"github.com/Hale-Linux/theme/tools/scheme"
-	"github.com/Hale-Linux/theme/tools/tokens"
+	"github.com/HaleLinux/brand"
+	"github.com/HaleLinux/design/internal/colour"
+	"github.com/HaleLinux/design/internal/kconf"
+	"github.com/HaleLinux/terminal/palette"
+	"github.com/HaleLinux/theme/tools/gtk"
+	"github.com/HaleLinux/theme/tools/ink"
+	"github.com/HaleLinux/theme/tools/qml"
+	"github.com/HaleLinux/theme/tools/scheme"
+	"github.com/HaleLinux/theme/tools/tokens"
 )
 
 var titles = map[string][3]string{ // name of the files, the name people read, for the terminal

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Hale-Linux/design/internal/kconf"
-	"github.com/Hale-Linux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/kconf"
+	"github.com/HaleLinux/design/internal/plan"
 )
 
 func TestEverythingArrives(t *testing.T) {

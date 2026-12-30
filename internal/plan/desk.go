@@ -11,10 +11,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Hale-Linux/design/internal/colour"
-	"github.com/Hale-Linux/design/internal/picture"
-	"github.com/Hale-Linux/design/internal/schema"
-	"github.com/Hale-Linux/theme/tools/tokens"
+	"github.com/HaleLinux/design/internal/colour"
+	"github.com/HaleLinux/design/internal/picture"
+	"github.com/HaleLinux/design/internal/schema"
+	"github.com/HaleLinux/theme/tools/tokens"
 )
 
 // Kinds of values in the running desktop.

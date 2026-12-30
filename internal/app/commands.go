@@ -10,9 +10,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Hale-Linux/design/internal/picture"
-	"github.com/Hale-Linux/design/internal/plan"
-	"github.com/Hale-Linux/design/internal/schema"
+	"github.com/HaleLinux/design/internal/picture"
+	"github.com/HaleLinux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/schema"
 )
 
 // begin locks, takes back what was left half done and reads the design.

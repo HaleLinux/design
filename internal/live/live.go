@@ -5,7 +5,7 @@ package live
 import (
 	"errors"
 
-	"github.com/Hale-Linux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/plan"
 )
 
 // ErrAway says that there is no desktop to talk to, for example before the login.

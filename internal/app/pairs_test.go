@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Hale-Linux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/plan"
 )
 
 // showRig is a person with the ready designs, and with all icons and pictures that these want.

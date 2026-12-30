@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/Hale-Linux/design/internal/schema"
-	"github.com/Hale-Linux/theme/tools/tokens"
+	"github.com/HaleLinux/design/internal/schema"
+	"github.com/HaleLinux/theme/tools/tokens"
 )
 
 // What the words need on every paper they can stand on. A given text below Least is moved until it reaches Good:

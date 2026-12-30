@@ -1,16 +1,16 @@
-# github.com/Hale-Linux/brand v0.0.0 => ../brand
+# github.com/HaleLinux/brand v0.0.0 => ../brand
 ## explicit; go 1.27
-github.com/Hale-Linux/brand
-# github.com/Hale-Linux/terminal v0.0.0 => ../terminal
+github.com/HaleLinux/brand
+# github.com/HaleLinux/terminal v0.0.0 => ../terminal
 ## explicit; go 1.27
-github.com/Hale-Linux/terminal/palette
-# github.com/Hale-Linux/theme v0.0.0 => ../theme
+github.com/HaleLinux/terminal/palette
+# github.com/HaleLinux/theme v0.0.0 => ../theme
 ## explicit; go 1.27
-github.com/Hale-Linux/theme/tools/gtk
-github.com/Hale-Linux/theme/tools/ink
-github.com/Hale-Linux/theme/tools/qml
-github.com/Hale-Linux/theme/tools/scheme
-github.com/Hale-Linux/theme/tools/tokens
+github.com/HaleLinux/theme/tools/gtk
+github.com/HaleLinux/theme/tools/ink
+github.com/HaleLinux/theme/tools/qml
+github.com/HaleLinux/theme/tools/scheme
+github.com/HaleLinux/theme/tools/tokens
 # github.com/godbus/dbus/v5 v5.2.4
 ## explicit; go 1.20
 github.com/godbus/dbus/v5
@@ -23,6 +23,6 @@ golang.org/x/image/webp
 # golang.org/x/sys v0.49.0
 ## explicit; go 1.26.0
 golang.org/x/sys/unix
-# github.com/Hale-Linux/brand => ../brand
-# github.com/Hale-Linux/terminal => ../terminal
-# github.com/Hale-Linux/theme => ../theme
+# github.com/HaleLinux/brand => ../brand
+# github.com/HaleLinux/terminal => ../terminal
+# github.com/HaleLinux/theme => ../theme

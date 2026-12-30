@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Hale-Linux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/plan"
 	"github.com/godbus/dbus/v5"
 )
 

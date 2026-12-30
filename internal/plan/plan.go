@@ -14,10 +14,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Hale-Linux/design/internal/colour"
-	"github.com/Hale-Linux/design/internal/kconf"
-	"github.com/Hale-Linux/design/internal/schema"
-	"github.com/Hale-Linux/theme/tools/tokens"
+	"github.com/HaleLinux/design/internal/colour"
+	"github.com/HaleLinux/design/internal/kconf"
+	"github.com/HaleLinux/design/internal/schema"
+	"github.com/HaleLinux/theme/tools/tokens"
 )
 
 // World is where things lie for one person.

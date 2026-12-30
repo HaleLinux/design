@@ -4,7 +4,7 @@
 picture of a desktop they like, or by choosing a ready design, and lets them go back at any time. The
 assistant sees the picture and writes a few lines of JSON; this program makes them real in Plasma, as the
 person and without root. What it promises is chapter 8 of
-[CONTRACTS.md](https://github.com/Hale-Linux/core/blob/main/CONTRACTS.md).
+[CONTRACTS.md](https://github.com/HaleLinux/core/blob/main/CONTRACTS.md).
 
 ## Commands
 

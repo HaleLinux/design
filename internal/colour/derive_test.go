@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Hale-Linux/design/internal/schema"
-	"github.com/Hale-Linux/theme/tools/scheme"
-	"github.com/Hale-Linux/theme/tools/tokens"
+	"github.com/HaleLinux/design/internal/schema"
+	"github.com/HaleLinux/theme/tools/scheme"
+	"github.com/HaleLinux/theme/tools/tokens"
 )
 
 func load(t *testing.T) *tokens.Tokens {

@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Hale-Linux/design/internal/kconf"
-	"github.com/Hale-Linux/design/internal/live"
-	"github.com/Hale-Linux/design/internal/plan"
-	"github.com/Hale-Linux/design/internal/schema"
+	"github.com/HaleLinux/design/internal/kconf"
+	"github.com/HaleLinux/design/internal/live"
+	"github.com/HaleLinux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/schema"
 )
 
 // desktop is a running desktop that keeps everything in a map.

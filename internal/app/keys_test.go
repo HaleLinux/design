@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Hale-Linux/design/internal/schema"
+	"github.com/HaleLinux/design/internal/schema"
 )
 
 const activity = "action:plasmashell/next activity"

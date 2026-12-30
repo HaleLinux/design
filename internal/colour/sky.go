@@ -3,7 +3,7 @@ package colour
 import (
 	"fmt"
 
-	"github.com/Hale-Linux/theme/tools/tokens"
+	"github.com/HaleLinux/theme/tools/tokens"
 )
 
 // Where the strip ends in the sky, as a part of the height of the screen: 96 pixels of a small one.

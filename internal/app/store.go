@@ -14,8 +14,8 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/Hale-Linux/design/internal/kconf"
-	"github.com/Hale-Linux/design/internal/plan"
+	"github.com/HaleLinux/design/internal/kconf"
+	"github.com/HaleLinux/design/internal/plan"
 )
 
 // ledger is what hale-design has written itself. Only what is in here, and still is as it says, belongs to it.
