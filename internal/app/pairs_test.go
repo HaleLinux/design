@@ -67,43 +67,67 @@ func TestTheWayToADesignDoesNotMatter(t *testing.T) {
 	_, names := showRig(t)
 	bare, _ := showRig(t)
 	plain := bare.outcome()
-	alone := map[string]map[string]string{}
+	clock := func(r *rig) {
+		r.set("kdeglobals", "KDE", "LookAndFeelPackage", plan.Looks["day"])
+		if err := r.desk.Look(plan.Looks["day"]); err != nil {
+			r.t.Fatal(err)
+		}
+	}
+	// A design that says nothing about night and day leaves it as it is, or as it was before one that did.
+	says := map[string]bool{}
+	alone, byDay := map[string]map[string]string{}, map[string]map[string]string{}
 	for _, n := range names {
 		r, _ := showRig(t)
 		r.good(r.Load(n, false))
-		alone[n] = r.outcome()
+		alone[n], byDay[n] = r.outcome(), r.outcome()
+		if d, _, _ := r.design(); d["look"] != nil {
+			says[n] = true
+		} else {
+			r, _ := showRig(t)
+			clock(r)
+			r.good(r.Load(n, false))
+			byDay[n] = r.outcome()
+		}
 	}
+	const byClock = "after a night change by the clock"
 	ways := map[string]func(r *rig, first string){
 		"straight": func(*rig, string) {},
-		"over a reset": func(r *rig, _ string) {
+		"over a reset": func(r *rig, first string) {
 			r.good(r.Reset(nil, false))
+			if d, _, _ := r.design(); d["style"] != nil { // a style is no change of the person
+				r.equal("reset", r.outcome(), alone[first])
+				return
+			}
 			r.equal("reset", r.outcome(), plain)
 		},
-		"over an undo": func(r *rig, _ string) {
-			r.good(r.Undo(""))
+		"over an undo": func(r *rig, first string) {
+			if first != "ufuk" { // that is what everybody has who never chose anything
+				r.good(r.Undo(""))
+			}
 			r.equal("undo", r.outcome(), plain)
 		},
 		"over the undo of a reset": func(r *rig, first string) {
-			r.good(r.Reset(nil, false))
-			r.good(r.Undo(""))
+			if back := r.good(r.Reset(nil, false)); back.ID != "" { // a desktop that nobody has changed has nothing to reset
+				r.good(r.Undo(back.ID))
+			}
 			r.equal("undo of a reset", r.outcome(), alone[first])
 		},
 		"with one border before": func(r *rig, _ string) { r.apply(`{"windows": {"border": 4}, "icons": "Hale"}`) },
-		"after a night change by the clock": func(r *rig, _ string) {
-			r.set("kdeglobals", "KDE", "LookAndFeelPackage", plan.Looks["day"])
-			if err := r.desk.Look(plan.Looks["day"]); err != nil {
-				t.Fatal(err)
-			}
-		},
+		byClock:                  func(r *rig, _ string) { clock(r) },
 	}
 	for way, between := range ways {
 		for _, first := range names {
 			for _, then := range names {
 				t.Run(way+"/"+first+" "+then, func(t *testing.T) {
+					t.Parallel() // each has a home of its own, and most of the time goes into waiting for the disk
 					r, _ := showRig(t)
 					r.good(r.Load(first, false))
 					between(r, first)
 					r.good(r.Load(then, false))
+					if way == byClock && !says[first] {
+						r.equal(way, r.outcome(), byDay[then])
+						return
+					}
 					r.equal(way, r.outcome(), alone[then])
 				})
 			}
@@ -118,7 +142,7 @@ func TestTheWayToADesignDoesNotMatter(t *testing.T) {
 			r.equal(first+" then "+then, r.outcome(), alone[then])
 		}
 	}
-	r.good(r.Reset(nil, false))
+	r.good(r.Load("ufuk", false))
 	r.equal("in the end", r.outcome(), plain)
 }
 

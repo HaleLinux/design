@@ -26,7 +26,7 @@ func TestReadyDesigns(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	seen := map[string]tokens.Color{}
+	seen, w := map[string]tokens.Color{}, styles(t)
 	for _, path := range files {
 		raw, err := os.ReadFile(path)
 		if err != nil {
@@ -46,6 +46,7 @@ func TestReadyDesigns(t *testing.T) {
 		if bad = append(bad, schema.Whole(d)...); len(bad) > 0 {
 			t.Errorf("%s: %v", path, bad)
 		}
+		d = w.Effective(d) // a theme has its colours from its style
 		m, bad := colour.Make(d, k)
 		if len(bad)+len(m.Notes) > 0 {
 			t.Errorf("%s: %v %v", path, bad, m.Notes)

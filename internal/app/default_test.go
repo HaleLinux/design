@@ -69,7 +69,7 @@ func TestDefaultsAreWhatHaleDelivers(t *testing.T) {
 	plain.apply(`{"name": "nothing but a name"}`)
 	want := fmt.Sprint(plain.looks())
 	for p, f := range schema.Fields() {
-		if f.Default == nil || f.Default == "" || p == "version" {
+		if f.Default == nil || f.Default == "" || p == "version" || p == "style" { // to choose the first desktop is no choice
 			continue
 		}
 		r := realRig(t)

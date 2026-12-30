@@ -36,7 +36,7 @@ func key(name string) plan.Slot { return plan.Slot{File: plan.Key, Key: name} }
 
 func newDesktop(t *testing.T, w plan.World) *desktop {
 	d := &desktop{t: t, world: w, values: map[string]string{}, names: map[string]string{"action:kwin/Edit Tiles": "Kutucuk düzenleyici"}}
-	for _, s := range []string{"location", "height", "length", "floating"} {
+	for _, s := range []string{"location", "height", "length", "floating", "dock"} {
 		slot := plan.Slot{File: plan.Panel, Key: s}
 		d.values[slot.String()], _ = plan.Default(slot)
 	}
@@ -152,7 +152,7 @@ func write(t *testing.T, path, text string) {
 
 const (
 	shippedGlobals = "[General]\nfont=Inter,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\nfixed=JetBrains Mono,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\n\n[KDE]\nLookAndFeelPackage=org.halelinux.gece.desktop\nAutomaticLookAndFeel=false\n"
-	shippedLook    = "[kdeglobals][General]\nColorScheme=X\n\n[kdeglobals][Icons]\nTheme=Hale-dark\n\n[kwinrc][org.kde.kdecoration2]\nlibrary=org.kde.breeze\nBorderSize=None\n"
+	shippedLook    = "[kdeglobals][General]\nColorScheme=X\n\n[kdeglobals][Icons]\nTheme=Hale-dark\n\n[kwinrc][org.kde.kdecoration2]\nlibrary=org.kde.breeze\ntheme=Breeze\nBorderSize=None\n\n[plasmarc][Theme]\nname=hale\n"
 )
 
 // mine is what a person has in their settings before they ever change the design.
@@ -175,6 +175,18 @@ func newRig(t *testing.T) *rig {
 	}
 	write(t, share+"/wallpapers/HaleSea/metadata.json", "{}")
 	write(t, share+"/applications/org.mozilla.firefox.desktop", "")
+	styles, _ := filepath.Glob("../../styles/*.json")
+	for _, f := range styles {
+		copyInto(t, f, share+"/hale/styles/"+filepath.Base(f))
+	}
+	for _, name := range []string{"tan", "ada", "pano"} { // stand-ins for what other repositories deliver
+		write(t, share+"/icons/Hale-"+name+"/index.theme", "")
+		write(t, share+"/icons/Hale-"+name+"-dark/index.theme", "")
+		write(t, share+"/plasma/desktoptheme/hale-"+name+"/metadata.json", "{}")
+	}
+	for _, name := range []string{"HaleTan", "HaleAda", "HalePano"} {
+		write(t, share+"/wallpapers/"+name+"/metadata.json", "{}")
+	}
 	home := filepath.Join(root, "home")
 	write(t, home+"/.config/kdeglobals", mine)
 	w := plan.Find(home, func(n string) string {

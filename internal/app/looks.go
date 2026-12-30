@@ -115,9 +115,9 @@ func (a *App) landed(id string) error {
 		return err
 	}
 	look := kconf.Parse(raw)
-	for s, field := range brought {
+	for s, fields := range brought {
 		want := look.Get(s.File+"]["+s.Group, s.Key)
-		if field == "" || want == nil || *want == "" {
+		if len(fields) == 0 || want == nil || *want == "" {
 			continue
 		}
 		raw, err := os.ReadFile(filepath.Join(a.World.Config, "kdedefaults", s.File))

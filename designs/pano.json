@@ -1,0 +1,15 @@
+{
+  "title": {
+    "tr": "Pano",
+    "en": "Pano"
+  },
+  "about": {
+    "tr": "Altta görev çubuğu ve Başlat menüsü, masaüstünde simgeler",
+    "en": "A taskbar with a start menu below, icons on the desktop"
+  },
+  "theme": true,
+  "design": {
+    "version": 1,
+    "style": "pano"
+  }
+}

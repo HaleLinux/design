@@ -15,30 +15,43 @@ import (
 )
 
 // What a look of KDE brings along. When a look is read, KDE takes these out of the settings of the person.
-var brought = map[plan.Slot]string{ // and the field that is about it
-	{File: "kdeglobals", Group: "Icons", Key: "Theme"}:                 "icons",
-	{File: "kcminputrc", Group: "Mouse", Key: "cursorTheme"}:           "cursor.theme",
-	{File: "kwinrc", Group: "org.kde.kdecoration2", Key: "library"}:    "windows.border",
-	{File: "kwinrc", Group: "org.kde.kdecoration2", Key: "theme"}:      "windows.border",
-	{File: "kwinrc", Group: "org.kde.kdecoration2", Key: "BorderSize"}: "windows.border",
-	{File: "kwinrc", Group: "TabBox", Key: "LayoutName"}:               "",
-	{File: "plasmarc", Group: "Theme", Key: "name"}:                    "",
-	{File: "ksplashrc", Group: "KSplash", Key: "Theme"}:                "",
-	{File: "kdeglobals", Group: "KDE", Key: "widgetStyle"}:             "",
+var brought = map[plan.Slot][]string{ // and the fields that are about it
+	{File: "kdeglobals", Group: "Icons", Key: "Theme"}:                 {"icons"},
+	{File: "kcminputrc", Group: "Mouse", Key: "cursorTheme"}:           {"cursor.theme"},
+	{File: "kwinrc", Group: "org.kde.kdecoration2", Key: "library"}:    {"windows.border", "style"},
+	{File: "kwinrc", Group: "org.kde.kdecoration2", Key: "theme"}:      {"windows.border", "style"},
+	{File: "kwinrc", Group: "org.kde.kdecoration2", Key: "BorderSize"}: {"windows.border"},
+	{File: "kwinrc", Group: "TabBox", Key: "LayoutName"}:               nil,
+	{File: "plasmarc", Group: "Theme", Key: "name"}:                    {"style"},
+	{File: "ksplashrc", Group: "KSplash", Key: "Theme"}:                nil,
+	{File: "kdeglobals", Group: "KDE", Key: "widgetStyle"}:             nil,
 }
 
-// keepers notes what the person chose themselves, so that it can be put back.
-func (a *App) keepers(w want, work *todo) {
-	for s, field := range brought {
-		if field != "" && slices.Contains(w.asked, field) {
-			delete(work.Keep, s.String()) // it can be there from a change that did not get through
+// keepers notes what the person chose themselves, so that it can be put back: at once where the design says nothing about
+// it, and otherwise with an undo, for which it goes into was.
+func (a *App) keepers(w want, work *todo, was map[string]*string) {
+	keep := func(s plan.Slot, v string) {
+		if work.Keep == nil {
+			work.Keep = map[string]string{}
+		}
+		work.Keep[s.String()] = v
+	}
+	for s, fields := range brought {
+		if v := w.back[s.String()]; v != nil {
+			keep(s, *v)
 			continue
 		}
-		if v, err := a.setting(s); err == nil && v != nil && *v != "" {
-			if work.Keep == nil {
-				work.Keep = map[string]string{}
+		v, err := a.setting(s)
+		mine := err == nil && v != nil && *v != ""
+		if w.isAsked(fields) {
+			delete(work.Keep, s.String()) // it can be there from a change that did not get through
+			if mine {
+				was[s.String()] = v
 			}
-			work.Keep[s.String()] = *v
+			continue
+		}
+		if mine {
+			keep(s, *v)
 		}
 	}
 }

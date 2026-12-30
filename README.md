@@ -14,12 +14,16 @@ refused, 64 for a command that does not exist.
 | command | what it does |
 |---|---|
 | `schema` | every field with its limits and default, an example, what is protected and what is not possible |
-| `show` | the design, and the finished values that came out of it |
+| `style NAME` | the finished look of the style `tan`, `ada` or `pano` that nobody has changed. It touches nothing |
+| `show` | the design, its `style`, the finished values that came out of it, and in `trying` what is being tried |
 | `apply [--dry-run]` | reads at most 64 KB of JSON and lays it over the design; `haled` passes on at most 16 KB from the assistant. `null` takes a field back |
-| `reset [--dry-run] [FIELD…]` | back to the default: everything, or only `strip`, `colors.night`, … |
+| `reset [--dry-run] [FIELD…]` | back to the default, which is that of the style: everything, or only `strip`, `colors.night`, … The style itself stays |
 | `undo [ID]` | back to the state **before** that change; without ID, before the last one. Later changes go back too. That is a change of its own, so it can be undone |
 | `history` | the last changes, newest first |
-| `list`, `load [--dry-run] NAME`, `save NAME` | the ready designs and those of the person |
+| `list`, `load [--dry-run] NAME`, `save NAME` | the ready designs and those of the person. Each entry says its `style` and its `kind`: `own`, `theme` (a desktop of Hale) or `colors` |
+| `rename NAME NEW`, `forget NAME` | another name for a saved design, or none any more |
+| `try NAME`, `keep`, `back` | `load` that is not decided yet; `back` brings back everything from before the first `try`. See below |
+| `news`, `news seen` | the themes that this person has not been told of, and that they have been told now |
 | `palette PICTURE` | the main colours of a PNG, JPEG or WebP picture in the home folder, and in `edge` those of its wallpaper from top to bottom, for `colors.*.sky` |
 | `refresh` | brings everything up to the defaults of the present Hale, does again what could not be done before, and takes the keys of Hale back from Plasma; the user unit runs it at login |
 
@@ -34,6 +38,7 @@ instead. Going back to a state that is already there is no refusal: the answer i
 - **colours** for night and for day. The ground, the text and an accent are enough, the others are derived. Words that
   could not be read are corrected, and a note says so. `sky` is what moves behind everything, one to three colours
   from top to bottom
+- **style**: the desktop that everything else lies over, see below
 - **strip**: edge, width, height, ground, clock, the applications on it
 - **windows**: border, room between them, buttons, title line, translucency
 - **wallpaper**, **fonts**, **terminal**, **icons**, **pointer**, **motion**, **keys**, and night or day
@@ -41,7 +46,26 @@ instead. Going back to a state that is already there is no refusal: the answer i
 `load` keeps what belongs to the person and not to a design: keys, size of text, size of the pointer and the
 applications on the strip. Icons that are not installed are left out.
 
-**Limits of the window manager.** KWin rounds the corners of a window with a title line by about 5 pixels, whatever is
+**Styles.** `tan` is Hale's own desktop, `ada` is for people from macOS, `pano` for people from Windows, and `line` is the first one of Hale: what a design
+means that names none. `styles/NAME.json` holds what a style says about every other field. What the person chose lies over it, so `null` and `reset` lead
+back to the style, and only the choices are in `design.json`. A design without a style gives what it always gave; a test holds it against
+the results of the program from before there were styles.
+
+| | `line` | `tan` | `ada` | `pano` |
+|---|---|---|---|---|
+| `strip.position` | `bottom`, `top` | `left`, `right` | `top` | `bottom`, `top` |
+| `strip.height` | 56 | does not count: 244 wide, or 76 on screens narrower than 1400 | 40 | 52 |
+| `strip.width`, `strip.floating`, `windows.border`, `windows.titlebar`, `colors.*.frame` | count | do not | do not | do not |
+
+A choice that does not count in a style is kept for the one where it does, and a note says so. In `ada` there is a dock as well, a second panel. `pano` puts links
+to the computer and to the trash into the folder of the desktop; whoever deletes them there does not get them back. Icons, wallpapers and drawings of Plasma that a
+style names and that are not installed are left out.
+
+`looks/` has the finished looks of the untouched styles, for repositories that draw them without this program. After a change in `styles/`: `make looks`, and
+copy them there.
+
+**Limits of the window manager.** In `tan`, `ada` and `pano` the frame of Hale draws the windows: corners up to 28 pixels and a hairline around them. In `line` that is
+KDE's frame. There KWin rounds the corners of a window with a title line by about 5 pixels, whatever is
 asked for; they are square only without title line and border. It has borders of 0, 1, 4, 6, 8, 10 and 12 pixels in one
 colour, and does not arrange windows by itself. KWin 6.8 does not blur what is behind the window for commands,
 because that program asks for it in an older way. An editor that is already open keeps the colours of its text until it is
@@ -62,6 +86,10 @@ KDE, and what was there before, is noted in `~/.local/state/hale/design`. From t
 - a value that was changed elsewhere, for instance in the settings of Plasma, is left alone
 - `reset` gives back every file as it was, and removes those that were not there
 
+**Trying.** `try` notes in `trying.json` what was there before the first one, with the values that the person had in the settings of KDE. A design of their own
+that has no name is saved first, as “Kendi tasarımım” / “My own design”. Any other change, also `undo`, counts as `keep`; a `refresh` does not. Trying what was
+there before is `back`.
+
 A change is prepared, noted and only then carried out. When the computer stops in the middle, the next command
 completes it or takes it back; there is nothing in between.
 
@@ -72,20 +100,25 @@ completes it or takes it back; there is nothing in between.
 | `~/.config/hale/design.json` | the choices |
 | `~/.config/hale/look.json` | the finished values for the desktop, see below |
 | `~/.config/hale/designs/` | designs that the person saved |
-| `/usr/share/hale/designs/` | the ready ones: Lavanta, Plak, Kağıt, Cam, Fosfor, Kutup, Gün batımı, Nane |
+| `/usr/share/hale/designs/` | the ready ones: the desktops Tan, Ada, Pano and Ufuk (`"theme": true`; they name only the style), and Lavanta, Plak, Kağıt, Cam, Fosfor, Kutup, Gün batımı, Nane |
+| `/usr/share/hale/styles/` | the values of the styles |
+| `/etc/skel/.config/hale/design.json` | the style of new accounts |
+| `~/.config/halerc` | `[Look] Style=`, for scripts of Plasma. Only with a style |
+| `kwinrc` | `[HaleFrame] Shape=` and `Radius=` for the window frame. Only with a style. Which frame it is stands in the copies of the two looks of KDE, as the icons do |
 | `~/.local/state/hale/look/` | for `hale-mood` of `theme`: terminal and programs of GNOME, for night and day |
 | `~/.local/share/color-schemes/hale-line/` | the colour of the line around windows, one file for night and one for day, named after their content because KWin keeps what it has read under a name. `hale-mood` keeps a rule called `hale-line` in KWin that uses it |
 | `/usr/share/kwin/scripts/hale-gaps` | the room between windows |
 
 ## Build and test
 
-`make build`, `make check`, `make install DESTDIR=… PREFIX=/usr`. The tests need no desktop: Plasma and KWin are played by
+`make build`, `make check`, `make looks`, `make install DESTDIR=… PREFIX=/usr`. The tests need no desktop: Plasma and KWin are played by
 a fake, and every change is also killed at each of its steps.
 
 `vendor/` holds copies of `brand`, `terminal` and `theme`. When these repositories lie next to this one, a test
 compares them; after a change over there, `go mod vendor` brings it here.
 
 The ready designs are loaded in every order, and each time every file has to be the one of a clean home.
+`internal/app/testdata/without-style.json` is what the program made of designs before there were styles. It never changes.
 `tests/testdata/plasma-keys.tsv` has all keys of Plasma, to hold those of Hale against them; `tests/session/keys.sh`
 says when the list is out of date.
 
@@ -94,9 +127,10 @@ with a folder in which `brand`, `theme`, `terminal` and `design` are installed; 
 `usr/libexec/test/hale-design` there too:
 
     cd ../desktop && bash tests/session/run.sh -b FOLDER ../design/tests/session/design.sh
+    cd ../desktop && bash tests/session/run.sh -b FOLDER ../design/tests/session/styles.sh
     cd ../desktop && bash tests/session/run.sh -f none -b FOLDER ../design/tests/session/pictures.sh
 
-The second one takes pictures of every ready design with the real `hale-session`, which has to be in
+The second one goes from one style to the next, forwards and back. The third one takes pictures of every ready design with the real `hale-session`, which has to be in
 `FOLDER/usr/libexec/test/` beside `hale-design`.
 
 ## look.json, for the desktop
@@ -130,7 +164,9 @@ not exist while the person has no design, and is replaced in one step when somet
   "wallpaper": {"kind": "sky", "halo": true},
   "keys": {"field": "Meta", "panel": "Meta+M", "stream": "Meta+A", "calendar": "Meta+C",
            "terminal": "Meta+Return", "close": "Alt+F4",
-           "app:org.mozilla.firefox.desktop": "Meta+B"}
+           "app:org.mozilla.firefox.desktop": "Meta+B"},
+  "style": "line",
+  "windows": {"radius": 5, "buttons": "right", "frame": "line"}
 }
 ```
 
@@ -138,13 +174,15 @@ not exist while the person has no design, and is replaced in one step when somet
 |---|---|
 | `id` | changes with every change of the design |
 | `moods`, `sky`, `fonts`, `radius`, `motion` | the same names, units and spelling (`#RRGGBB` or `#RRGGBBAA`) as in `tokens.json`. What is not here (`type`, `space`, `line`, `ring`, the mood `approval`) never changes |
-| `sky.night`, `sky.day` | a design with colours of its own also has `top`, `middle` and `bottom` for the night; all three or none. Only the one at the edge of the strip gives way to its words, and not even that when the strip has a ground. `moods.*.sky` is what the words stand on, that edge or the ground; there text, text2 and text3 have a contrast of 4.5 |
+| `sky.night`, `sky.day` | a design with colours of its own also has `top`, `middle` and `bottom` for the night; all three or none. Only the one at the edge of the strip gives way to its words, and not even that when the strip has a ground. `moods.*.sky` is what the words stand on, that edge or the ground, which is `base` in every style but `line`; there text, text2 and text3 have a contrast of 4.5 |
 | `scale` | what the sizes of text are multiplied with, 0.8 to 2 |
 | `motion` | all three are 0 when nothing shall move |
-| `strip.position` | `bottom` or `top`. With `top` the line is above the words |
+| `style` | `line`, `tan`, `ada` or `pano`, always there |
+| `windows` | `radius` of the corners, 0 to 28 (`radius` is the same number), the side of the `buttons`, and for which style the `frame` is drawn. With `line` it is the frame of KDE, whose corners do not follow |
+| `strip.position` | `bottom` or `top`, in `tan` `left` or `right`. With `top` the line is above the words |
 | `strip.width` | `full`, or `compact`: only as wide as what stands on it, in the middle |
 | `strip.floating` | keeps a distance from the edge of the screen |
-| `strip.height` | 40 to 96, pixels |
+| `strip.height` | 40 to 96, pixels. Missing in `tan`, where Plasma knows the width of the panel |
 | `strip.opacity` | 0.35 to 1, of the ground behind the words. The words themselves are always whole |
 | `strip.ground` | `true` when the ground behind the words is always drawn: with `strip.opacity`, and with a picture or a plain colour as wallpaper. `false` for the way of Hale: only over a window or a foreign picture |
 | `strip.clock` | `24h`, `12h`, or `""`: as the language of the person has it |
@@ -155,7 +193,7 @@ not exist while the person has no design, and is replaced in one step when somet
 | `keys` | for showing them. The strings are those of Qt (`Meta+Shift+B`). The field and the panel always have one |
 
 **Who sets what.** `hale-design` moves the panel itself through Plasma's scripting (edge, height, length,
-floating) and sets the wallpaper. The desktop draws what is inside, and reads the rest from here. A field
+floating), adds the dock of `ada` with the template `org.halelinux.dock.layout` and takes it away again, and sets the wallpaper. The desktop draws what is inside, and reads the rest from here. A field
 that a reader does not know is no error, and neither is one that is missing: the value of the tokens applies.
 
 **Keys.** `hale-design` registers them; the desktop only has to exist under these names: the widgets

@@ -67,10 +67,12 @@ func (a *App) lay(before, part schema.Flat, w want) (Answer, error) {
 	if _, said := part["wallpaper.kind"]; !said && part["wallpaper.color"] != nil {
 		part["wallpaper.kind"] = "color"
 	}
-	if w.kind != "load" {
+	if w.design == nil {
 		w.design = before.Lay(part)
 	}
-	kind := w.design.Text("wallpaper.kind", "sky")
+	plain(w.design)
+	now := a.World.Effective(w.design)
+	kind := now.Text("wallpaper.kind", "sky")
 	if kind != "picture" {
 		delete(w.design, "wallpaper.name")
 		delete(w.design, "wallpaper.file")
@@ -85,7 +87,7 @@ func (a *App) lay(before, part schema.Flat, w want) (Answer, error) {
 		}
 	}
 	w.asked = append(w.asked, schema.Changed(before, w.design)...)
-	bad := append(schema.Whole(w.design), a.missing(part)...)
+	bad := append(schema.Whole(now), a.missing(part)...)
 	if len(bad) > 0 {
 		return refuse(bad...), nil
 	}
@@ -107,10 +109,31 @@ func (a *App) lay(before, part schema.Flat, w want) (Answer, error) {
 		w.design["wallpaper.file"] = copied
 	}
 	answer, err := a.real(before, w)
-	if n := lines(a.World, part, w.design); n != nil && answer.OK {
+	if n := lines(a.World, part, a.World.Effective(w.design)); n != nil && answer.OK {
+		answer.Notes = append(answer.Notes, *n)
+	}
+	if n := a.idle(part, w.design); n != nil && answer.OK {
 		answer.Notes = append(answer.Notes, *n)
 	}
 	return answer, err
+}
+
+// idle says which of the choices do not count on this desktop, so that nobody waits for them to show.
+func (a *App) idle(part, d schema.Flat) *Note {
+	style := a.World.StyleOf(d)
+	var names []string
+	for p, v := range part {
+		if v != nil && schema.Idle(style, p, v) {
+			names = append(names, p)
+		}
+	}
+	if len(names) == 0 {
+		return nil
+	}
+	slices.Sort(names)
+	all, title := strings.Join(names, ", "), a.titleOf(style)
+	return &Note{TR: "“" + title.TR + "” masaüstünde bunun etkisi yok: " + all + ". Etkisi olan bir masaüstüne geçersen orada görünür.",
+		EN: "On the desktop “" + title.EN + "” this has no effect: " + all + ". It shows on a desktop where it has one."}
 }
 
 // lines says that there are icons that go with thin marks on the strip, to whoever chose the marks alone.
@@ -228,6 +251,9 @@ func (a *App) Refresh() (Answer, error) {
 		return Answer{}, err
 	}
 	defer done()
+	if err := errors.Join(a.newcomer(d), a.apart()); err != nil {
+		return Answer{}, err
+	}
 	ans := Answer{OK: true}
 	if _, e := os.Stat(a.dir("ledger.json")); len(d) > 0 || e == nil { // else nothing was ever changed here
 		ans, err = a.real(d, want{design: d, kind: "refresh"})
@@ -238,12 +264,15 @@ func (a *App) Refresh() (Answer, error) {
 	}
 	notes, err := a.keysOfHale(d)
 	ans.Notes = append(ans.Notes, notes...)
-	return ans, err
+	return ans, errors.Join(err, a.upright(d))
 }
 
 // Reset takes fields back to the default, or everything.
 func (a *App) Reset(fields []string, dry bool) (Answer, error) {
 	null := schema.Flat{}
+	if slices.Contains(fields, "style") {
+		return refuse(schema.Problem{Field: "style", Text: "`reset` takes back what was changed and leaves the desktop as it is. To go to another one apply for example {\"style\": \"line\"}"}), nil
+	}
 	for _, f := range fields {
 		null[f] = nil
 	}
@@ -264,13 +293,19 @@ func (a *App) Reset(fields []string, dry bool) (Answer, error) {
 			return Answer{}, e
 		}
 		before = schema.Flat{}
+		if s, err := a.setting(plan.Slot{File: "halerc", Group: "Look", Key: "Style"}); err == nil && s != nil && slices.Contains(schema.Styles[1:], *s) {
+			before["style"] = *s
+		}
 	}
 	defer done()
-	after := schema.Flat{}
+	after := schema.Flat{} // a style is no change of the person, so it stays
+	if s, ok := before["style"]; ok {
+		after["style"] = s
+	}
 	if len(fields) > 0 {
 		after = before.Lay(null)
 	}
-	if bad := schema.Whole(after); len(bad) > 0 {
+	if bad := schema.Whole(a.World.Effective(after)); len(bad) > 0 {
 		return refuse(bad...), nil
 	}
 	return a.real(before, want{design: after, asked: schema.Changed(before, after), kind: "reset", dry: dry})
@@ -331,6 +366,12 @@ func (a *App) Show() (any, error) {
 	}
 	t.Look.ID = l.ID
 	out["result"] = t.Look
+	out["style"] = a.World.StyleOf(d)
+	if now, err := a.trying(); err != nil {
+		return nil, err
+	} else if now != nil {
+		out["trying"] = now.shown()
+	}
 	out["mood"], out["choice"] = a.mood()
 	out["can_undo"] = len(a.entries()) > 0
 	return out, nil

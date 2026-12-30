@@ -1,0 +1,15 @@
+{
+  "title": {
+    "tr": "Ufuk",
+    "en": "Horizon"
+  },
+  "about": {
+    "tr": "Hale’nin ilk masaüstü: altta sakin bir çizgi, üstünde gökyüzü",
+    "en": "The first desktop of Hale: a calm strip at the bottom, the sky above it"
+  },
+  "theme": true,
+  "design": {
+    "version": 1,
+    "style": "line"
+  }
+}

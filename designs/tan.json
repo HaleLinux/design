@@ -1,0 +1,15 @@
+{
+  "title": {
+    "tr": "Tan",
+    "en": "Tan"
+  },
+  "about": {
+    "tr": "Hale’nin kendi masaüstü: solda işlerin, gökyüzünde günün halkası",
+    "en": "Hale’s own desktop: your work on the left, your day as a ring in the sky"
+  },
+  "theme": true,
+  "design": {
+    "version": 1,
+    "style": "tan"
+  }
+}

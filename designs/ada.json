@@ -1,0 +1,15 @@
+{
+  "title": {
+    "tr": "Ada",
+    "en": "Ada"
+  },
+  "about": {
+    "tr": "Üstte ince çubuk ve büyüyen ada, altta uygulamalar, her yerde cam",
+    "en": "A thin bar with an island that grows, your apps below, glass everywhere"
+  },
+  "theme": true,
+  "design": {
+    "version": 1,
+    "style": "ada"
+  }
+}

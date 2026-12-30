@@ -1,0 +1,158 @@
+{
+  "cam": {
+    "slots": {
+      "@panel||floating": "true",
+      "@panel||height": "62",
+      "@panel||length": "fit",
+      "breezerc|Windeco|RoundedCorners": "true",
+      "kdeglobals|KDE|AutomaticLookAndFeel": "false",
+      "kdeglobals|KDE|LookAndFeelPackage": "org.halelinux.gece.desktop",
+      "kwinrc|Effect-translucency|Inactive": "92",
+      "kwinrc|Effect-translucency|MoveResize": "100",
+      "kwinrc|Plugins|blurEnabled": "true",
+      "kwinrc|Plugins|translucencyEnabled": "true"
+    },
+    "files": "23464371d55c717f2cec487b033a42f658e40556a44368f59ba238f3836c368b",
+    "look": "0900b5c3f066439358bd1cf6b09768e96bfa3d1c81273a9faa3d250adc4060df"
+  },
+  "everything": {
+    "slots": {
+      "@key||app:org.mozilla.firefox.desktop": "Meta+T",
+      "@key||field": "Meta+Space",
+      "@key||panel": "Meta+A",
+      "@key||stream": "Meta+M",
+      "@panel||floating": "true",
+      "@panel||height": "44",
+      "@panel||length": "fit",
+      "@panel||location": "top",
+      "@wallpaper||": "",
+      "breezerc|Style|AnimationsDuration": "60",
+      "breezerc|Windeco|HideTitleBar": "true",
+      "breezerc|Windeco|OutlineEnabled": "true",
+      "breezerc|Windeco|RoundedCorners": "false",
+      "kcminputrc|Mouse|cursorSize": "32",
+      "kdeglobals|General|fixed": "JetBrains Mono,12.6,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+      "kdeglobals|General|font": "Fira Sans,12.6,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+      "kdeglobals|General|menuFont": "Fira Sans,12.6,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+      "kdeglobals|General|smallestReadableFont": "Fira Sans,11.7,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+      "kdeglobals|General|toolBarFont": "Fira Sans,12.6,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+      "kdeglobals|KDE|AnimationDurationFactor": "0.5",
+      "kdeglobals|KDE|AutomaticLookAndFeel": "false",
+      "kdeglobals|KDE|LookAndFeelPackage": "org.halelinux.gunduz.desktop",
+      "kdeglobals|WM|activeFont": "Fira Sans,12.6,-1,5,500,0,0,0,0,0,0,0,0,0,0,1",
+      "kwinrc|Effect-translucency|Inactive": "90",
+      "kwinrc|Effect-translucency|MoveResize": "100",
+      "kwinrc|Plugins|blurEnabled": "true",
+      "kwinrc|Plugins|hale-gapsEnabled": "true",
+      "kwinrc|Plugins|translucencyEnabled": "true",
+      "kwinrc|Script-hale-gaps|Gap": "12",
+      "kwinrc|org.kde.kdecoration2|ButtonsOnLeft": "XIA",
+      "kwinrc|org.kde.kdecoration2|ButtonsOnRight": "M"
+    },
+    "files": "24164642747a18825dd3f4e682668630a013ed52a520c26f634c5da4cab44354",
+    "look": "e26933952be334dbd982c417f74b32dd2638d58a5579e9ff99e698c125bebc4f"
+  },
+  "fosfor": {
+    "slots": {
+      "@panel||height": "40",
+      "@panel||location": "top",
+      "@wallpaper||": "",
+      "breezerc|Style|AnimationsDuration": "0",
+      "breezerc|Windeco|HideTitleBar": "true",
+      "breezerc|Windeco|OutlineEnabled": "true",
+      "breezerc|Windeco|RoundedCorners": "false",
+      "kdeglobals|General|font": "JetBrains Mono,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+      "kdeglobals|General|menuFont": "JetBrains Mono,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+      "kdeglobals|General|smallestReadableFont": "JetBrains Mono,9.75,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+      "kdeglobals|General|toolBarFont": "JetBrains Mono,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+      "kdeglobals|KDE|AnimationDurationFactor": "0",
+      "kdeglobals|KDE|AutomaticLookAndFeel": "false",
+      "kdeglobals|KDE|LookAndFeelPackage": "org.halelinux.gece.desktop",
+      "kdeglobals|WM|activeFont": "JetBrains Mono,10.5,-1,5,500,0,0,0,0,0,0,0,0,0,0,1",
+      "kwinrc|Plugins|hale-gapsEnabled": "true",
+      "kwinrc|Script-hale-gaps|Gap": "8"
+    },
+    "files": "4a01ebf9b8409992e3cf383eb3be06d212358a37381bafe05e45a00d8cfd0935",
+    "look": "c5ca4de2c6eecc48970a09c4dbe0cd528febd9fa382b5da68b8d4af15e2c1dcf"
+  },
+  "gunbatimi": {
+    "slots": {
+      "@panel||floating": "true",
+      "@panel||height": "58",
+      "breezerc|Windeco|RoundedCorners": "true",
+      "kdeglobals|KDE|AutomaticLookAndFeel": "false",
+      "kdeglobals|KDE|LookAndFeelPackage": "org.halelinux.gece.desktop",
+      "kwinrc|Plugins|blurEnabled": "true"
+    },
+    "files": "704e1f5af6777b355882ae3d34161d7b8824db57008d248e4172b22cdda101b4",
+    "look": "95c947c678a84f8f22e182e01348d7078bf0e099d9e644e9b0bd5049ee39dafb"
+  },
+  "kagit": {
+    "slots": {
+      "@panel||height": "44",
+      "@wallpaper||": "",
+      "breezerc|Style|AnimationsDuration": "60",
+      "breezerc|Windeco|RoundedCorners": "false",
+      "kdeglobals|KDE|AnimationDurationFactor": "0.5",
+      "kdeglobals|KDE|AutomaticLookAndFeel": "false",
+      "kdeglobals|KDE|LookAndFeelPackage": "org.halelinux.gunduz.desktop",
+      "kwinrc|Plugins|hale-gapsEnabled": "true",
+      "kwinrc|Script-hale-gaps|Gap": "28",
+      "kwinrc|org.kde.kdecoration2|ButtonsOnLeft": "XIA",
+      "kwinrc|org.kde.kdecoration2|ButtonsOnRight": "M"
+    },
+    "files": "63eff2f3ef62446c47052133b9f2bd86c03c1f7619e70d7f53fbafc38fafb3df",
+    "look": "e6365593d43581a64e4bdd5788a35388c363b1af1f93040472e5c7d6c55edade"
+  },
+  "kutup": {
+    "slots": {
+      "@panel||height": "48",
+      "@panel||location": "top",
+      "@wallpaper||": "",
+      "breezerc|Windeco|RoundedCorners": "true",
+      "kdeglobals|KDE|AutomaticLookAndFeel": "false",
+      "kdeglobals|KDE|LookAndFeelPackage": "org.halelinux.gunduz.desktop",
+      "kwinrc|Plugins|hale-gapsEnabled": "true",
+      "kwinrc|Script-hale-gaps|Gap": "10"
+    },
+    "files": "2ca57ce6b300d9d7ff8b731c1f4471df6319d723268b7f59b67853fb37940c88",
+    "look": "d489a53f02b295329e02590cbc905d69a18e52485121b8987e23e13e8489a1f6"
+  },
+  "lavanta": {
+    "slots": {
+      "@panel||floating": "true",
+      "@panel||height": "46",
+      "@panel||length": "fit",
+      "@panel||location": "top",
+      "breezerc|Windeco|OutlineEnabled": "true",
+      "breezerc|Windeco|RoundedCorners": "true",
+      "kdeglobals|KDE|AutomaticLookAndFeel": "false",
+      "kdeglobals|KDE|LookAndFeelPackage": "org.halelinux.gece.desktop",
+      "kwinrc|Plugins|hale-gapsEnabled": "true",
+      "kwinrc|Script-hale-gaps|Gap": "16"
+    },
+    "files": "f169f37827cfb53d9f8267f43c9ffe8255e4566da7d9804bb92b595c324978ba",
+    "look": "63b60349e11545e1527df7e76e5d137ab8d11ede73c8c556f5fa58c628e58fb3"
+  },
+  "nane": {
+    "slots": {
+      "@panel||height": "56",
+      "breezerc|Windeco|RoundedCorners": "true",
+      "kdeglobals|KDE|AutomaticLookAndFeel": "false",
+      "kdeglobals|KDE|LookAndFeelPackage": "org.halelinux.gunduz.desktop"
+    },
+    "files": "209b5982d286390c2d4ef614f6cf915565de95eb91f3c94cecf8e54ccb825813",
+    "look": "ed01af6d30e3f7b8f61fd26f9d99ce9ad514a0d9ca6be84011081d53982868ca"
+  },
+  "plak": {
+    "slots": {
+      "@panel||height": "52",
+      "breezerc|Windeco|OutlineEnabled": "true",
+      "breezerc|Windeco|RoundedCorners": "false",
+      "kdeglobals|KDE|AutomaticLookAndFeel": "false",
+      "kdeglobals|KDE|LookAndFeelPackage": "org.halelinux.gece.desktop"
+    },
+    "files": "60bdf21875080a4602a4b33a7a5af317765b866dfe3507a49fbfd2fc4b13532c",
+    "look": "307c682f305a01de2016d13b272903bc367e87c3b1e70e49b58025b8baed19c3"
+  }
+}

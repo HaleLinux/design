@@ -2,6 +2,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -27,9 +28,15 @@ const usage = `usage: hale-design COMMAND
   reset [--dry-run] [FIELD…]  back to the default, whole or in part
   undo [ID]                   back to the state before a change
   history                     the last changes
+  try NAME                    take one of them until keep or back
+  keep                        what is tried stays
+  back                        everything as it was before the first try
   list                        designs that can be loaded
   load [--dry-run] NAME       take one of them
   save NAME                   keep the present one
+  rename NAME NEW             another name for a saved one
+  forget NAME                 delete a saved one
+  news [seen]                 themes that the person has not been told of
   palette PICTURE             the main colours of a picture
   refresh                     bring everything up to the present defaults (at login)
 `
@@ -75,7 +82,7 @@ func run(args []string) (any, error) {
 		return nil, err
 	}
 	world := plan.Find(home, os.Getenv)
-	a := app.App{World: world, Desktop: &live.Plasma{Config: world.Config}, Fonts: fonts, Now: time.Now, Step: func(string) {}}
+	a := app.App{Lang: cmp.Or(os.Getenv("LC_ALL"), os.Getenv("LC_MESSAGES"), os.Getenv("LANG")), World: world, Desktop: &live.Plasma{Config: world.Config}, Fonts: fonts, Now: time.Now, Step: func(string) {}}
 	cmd, rest := args[0], args[1:]
 	dry := false
 	if at := slices.Index(rest, "--dry-run"); at >= 0 && slices.Contains([]string{"apply", "reset", "load"}, cmd) {
@@ -101,6 +108,20 @@ func run(args []string) (any, error) {
 		return a.List()
 	case cmd == "load" && len(rest) == 1:
 		return a.Load(rest[0], dry)
+	case cmd == "try" && len(rest) == 1:
+		return a.Try(rest[0])
+	case cmd == "keep" && len(rest) == 0:
+		return a.Keep()
+	case cmd == "back" && len(rest) == 0:
+		return a.Back()
+	case cmd == "rename" && len(rest) == 2:
+		return a.Rename(rest[0], rest[1])
+	case cmd == "forget" && len(rest) == 1:
+		return a.Forget(rest[0])
+	case cmd == "news" && len(rest) == 0:
+		return a.News()
+	case cmd == "news" && len(rest) == 1 && rest[0] == "seen":
+		return a.NewsSeen()
 	case cmd == "save" && len(rest) == 1:
 		return a.Save(rest[0])
 	case cmd == "palette" && len(rest) == 1:

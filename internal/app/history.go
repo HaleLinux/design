@@ -71,7 +71,7 @@ func (a *App) clean() {
 		return
 	}
 	var known strings.Builder
-	files := []string{a.designFile()}
+	files := []string{a.designFile(), a.dir(tryingFile)}
 	for _, dir := range []string{a.dir("history"), a.savedDir()} {
 		more, _ := filepath.Glob(dir + "/*.json")
 		files = append(files, more...)
@@ -94,6 +94,7 @@ func (a *App) clean() {
 }
 
 var groups = []struct{ prefix, tr, en string }{
+	{"style", "masaüstü", "the desktop"},
 	{"look", "gece ve gündüz", "night and day"}, {"colors", "renkler", "colours"}, {"fonts", "yazılar", "text"},
 	{"wallpaper", "duvar kağıdı", "wallpaper"}, {"strip", "masaüstündeki çizgi", "the strip"}, {"windows", "pencereler", "windows"},
 	{"terminal", "komut penceresi", "the window for commands"}, {"icons", "simgeler", "icons"}, {"cursor", "imleç", "the pointer"},
@@ -103,8 +104,12 @@ var groups = []struct{ prefix, tr, en string }{
 // sentence says for the stream and for Hale Merkezi what a change did.
 func sentence(w want, changed []string) Note {
 	switch {
-	case w.kind == "reset" && len(w.design) == 0:
+	case w.kind == "reset" && len(w.design)-len(w.design.Below("style")) == 0:
 		return Note{TR: "Görünüm varsayılana döndü.", EN: "The look went back to the default."}
+	case w.kind == "try":
+		return Note{TR: fmt.Sprintf("“%s” deneniyor.", w.name.TR), EN: fmt.Sprintf("“%s” is being tried.", w.name.EN)}
+	case w.kind == "back":
+		return Note{TR: fmt.Sprintf("Denemeden önceki görünüme dönüldü: “%s”.", w.name.TR), EN: fmt.Sprintf("The look from before came back: “%s”.", w.name.EN)}
 	case w.kind == "load":
 		return Note{TR: fmt.Sprintf("“%s” görünümü seçildi.", w.name.TR), EN: fmt.Sprintf("The look “%s” was chosen.", w.name.EN)}
 	}

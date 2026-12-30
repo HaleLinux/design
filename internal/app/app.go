@@ -27,6 +27,7 @@ type App struct {
 	Desktop live.Desktop
 	Fonts   func() []string // families that are installed
 	Now     func() time.Time
+	Lang    string // the language of the session, empty when nobody said
 	// Step is called after every write, so that a test can stop there.
 	Step func(string)
 }
@@ -69,8 +70,9 @@ func (a *App) design() (schema.Flat, []schema.Problem, error) {
 	}
 	d, bad := schema.Check(raw)
 	maps.DeleteFunc(d, func(_ string, v any) bool { return v == nil })
+	plain(d)
 	for range 20 { // each round takes out one thing that does not fit
-		wrong := schema.Whole(d)
+		wrong := schema.Whole(a.World.Effective(d))
 		if len(wrong) == 0 {
 			_, wrong, err = plan.Make(a.World, d)
 			if err != nil {
@@ -88,15 +90,37 @@ func (a *App) design() (schema.Flat, []schema.Problem, error) {
 	return d, bad, nil
 }
 
+// plain takes the style line out: a design that names no style means it, and both have to be the same design.
+func plain(d schema.Flat) schema.Flat {
+	if d["style"] == schema.Line {
+		delete(d, "style")
+	}
+	return d
+}
+
 // want is a wish: the design as it shall be, and the fields that were asked for. For these the wish wins over what the
 // person set elsewhere; everything else that they set elsewhere stays.
 type want struct {
 	design schema.Flat
 	asked  []string
-	kind   string // apply, load, reset, undo, refresh
+	kind   string // apply, load, try, back, reset, undo, refresh
 	name   Note
+	try    *trial             // what is being tried after this
+	keep   map[string][]byte  // files that are written with it
 	back   map[string]*string // where to go back to instead of the default, for undo
 	dry    bool               // only say what would happen
+}
+
+// restyled adds what a change of the style means: everything that the style says was asked for as well.
+func (a *App) restyled(before schema.Flat, w *want) {
+	if w.kind == "refresh" {
+		return
+	}
+	was, now := a.World.Effective(before), a.World.Effective(w.design)
+	w.asked = append(w.asked, schema.Changed(was, now)...)
+	if was["style"] != now["style"] {
+		w.asked = append(append(w.asked, "style"), slices.Collect(maps.Keys(now))...)
+	}
 }
 
 func (w want) isAsked(from []string) bool {
@@ -112,6 +136,7 @@ func (a *App) real(before schema.Flat, w want) (Answer, error) {
 	if len(bad) > 0 {
 		return refuse(bad...), nil
 	}
+	a.restyled(before, &w)
 	l, err := a.ledger()
 	if err != nil {
 		return Answer{}, err
@@ -149,7 +174,10 @@ func (a *App) real(before schema.Flat, w want) (Answer, error) {
 		}
 		return ans, nil
 	}
-	a.keepers(w, &work)
+	a.keepers(w, &work, was)
+	for path, data := range w.keep {
+		c.files[path] = data
+	}
 	// The design and what the desktop reads.
 	if len(w.design) == 0 {
 		c.files[a.designFile()], c.files[a.lookFile()] = nil, nil
@@ -174,6 +202,9 @@ func (a *App) real(before schema.Flat, w want) (Answer, error) {
 		if c.files[a.entryFile(id)], err = pretty(e); err != nil {
 			return Answer{}, err
 		}
+	}
+	if err := a.trial(w, &c, was, len(ans.Changed) > 0); err != nil {
+		return Answer{}, err
 	}
 	l.Digest, l.ID = digest, id
 	l.Todo = nil
@@ -206,8 +237,12 @@ func (a *App) filesOf(t, old plan.Target, w want, l *ledger, c *change, work *to
 			l.Files[path] = sum
 			continue
 		}
-		if err == nil && l.Files[path] != hash(now) && !w.isAsked(t.From[path]) {
+		mine, known := l.Files[path]
+		if err == nil && mine != hash(now) && (t.Loose[path] || !w.isAsked(t.From[path])) {
 			continue // somebody has written it, so it is theirs
+		}
+		if err != nil && known && t.Loose[path] && !w.isAsked(t.From[path]) {
+			continue // they took it away
 		}
 		c.files[path], l.Files[path] = data, sum
 		a.touched(path, work)
@@ -216,7 +251,7 @@ func (a *App) filesOf(t, old plan.Target, w want, l *ledger, c *change, work *to
 		if _, ok := t.Files[path]; ok {
 			continue
 		}
-		if now, err := os.ReadFile(path); err == nil && (hash(now) == sum || w.isAsked(old.From[path])) {
+		if now, err := os.ReadFile(path); err == nil && (hash(now) == sum || !old.Loose[path] && w.isAsked(old.From[path])) {
 			c.files[path] = nil
 			a.touched(path, work)
 		}
