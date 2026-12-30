@@ -155,9 +155,10 @@ func Describe() ([]byte, error) {
 	all := Fields()
 	all["keys.app:NAME.desktop"] = appKey
 	return json.MarshalIndent(map[string]any{
-		"about": "A design holds only what differs from the default. Send the fields that shall change to `apply`; dots mean objects inside objects, " +
+		"about": "A design holds only what differs from the default, or from the style when it names one: a style has values of its own for colours, fonts, wallpaper, strip, windows and icons, and `default` here is that of the style line. Send the fields that shall change to `apply`; dots mean objects inside objects, " +
 			"null takes a field back. Colours are #RRGGBB. Colours that are not given are derived, so ground, text and accent are enough; " +
 			"words that could not be read are corrected and the answer says so. night colours are dark, day colours are light. " +
+			"To make it look like Windows or macOS, or like another desktop of Hale: style, and null for what was chosen before and shall follow the new desktop. " +
 			"To follow a picture: `palette FILE` for its colours, then choose look, colours, wallpaper, strip, windows, terminal. `edge` are the colours of its wallpaper from top to bottom: they belong into colors.night.sky or colors.day.sky, and a flat ground is wallpaper.kind color. Windows side by side: windows.gaps. A thin coloured frame: windows.border 4 and colors.*.accent.",
 		"example": json.RawMessage(`{"name": "Mavi gece", "look": "night", "colors": {"night": {"ground": "#1A1B26", "text": "#C0CAF5", "accent": "#7AA2F7"}},` +
 			` "strip": {"position": "top", "height": 44}, "windows": {"gaps": 12, "border": 4}, "keys": {"app:org.mozilla.firefox.desktop": "Meta+B"}}`),
@@ -167,8 +168,11 @@ func Describe() ([]byte, error) {
 			"rule":  "These can look different but cannot be hidden or removed. Offer to make them smaller, quieter or to move them instead.",
 		},
 		"not possible": []string{
-			"corners of windows rounder than about 5 pixels", "borders with a colour gradient", "windows that arrange themselves (gaps apply to windows put side by side by hand or with Meta and the arrows)",
-			"other shapes of the strip than full and compact", "the look of the login, the lock screen and of the question for a permission: they are the same for everybody",
+			"in the style line: corners of windows rounder than about 5 pixels. The other styles have up to 28",
+			"in the styles tan, ada and pano: windows without a title line, thicker or coloured borders, a strip that is compact or floating, and other edges of the screen than those of the style",
+			"copies of Windows or macOS with their names, logos and icons: pano and ada are arranged like them and have drawings of their own",
+			"borders with a colour gradient", "windows that arrange themselves (gaps apply to windows put side by side by hand or with Meta and the arrows)",
+			"other shapes of the strip than those of the styles, full and compact; a second strip or a dock in another style than ada", "the look of the login, the lock screen and of the question for a permission: they are the same for everybody",
 		},
 	}, "", "  ")
 }

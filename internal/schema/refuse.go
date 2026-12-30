@@ -26,7 +26,7 @@ var (
 		{[]string{"settings", "reset", "default"},
 			"the way to the settings and back to the default stays, so that nobody gets stuck. It is a page in Hale Merkezi and has no key"},
 		{[]string{"strip", "bar", "taskbar", "dock"},
-			"the strip stays, because the ring, the assistant, the network and the battery stand on it. Possible instead: strip.height from 40, strip.opacity from 0.35, strip.width compact, strip.floating, strip.position top"},
+			"the strip stays, because the ring, the assistant, the network and the battery stand on it. Possible instead: strip.height from 40, strip.opacity from 0.35, strip.width compact, strip.floating, strip.position top, or another desktop with style"},
 	}
 	never = []string{"lock", "lockscreen", "login", "greeter", "approval", "permission", "polkit"}
 )
